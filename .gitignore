@@ -1,0 +1,19 @@
+# Storage (uploads and logs — never commit)
+storage/uploads/*
+storage/logs/*
+!storage/uploads/.gitkeep
+!storage/logs/.gitkeep
+
+# Python
+analytics/__pycache__/
+analytics/model.pkl
+analytics/.venv/
+analytics/venv/
+*.pyc
+
+# Environment / secrets
+config/database.php
+
+# OS
+.DS_Store
+Thumbs.db

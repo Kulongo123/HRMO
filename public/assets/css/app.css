@@ -1,0 +1,169 @@
+/* ============================================================
+   HRMO Smart Retirement Management System — Custom Styles
+   ============================================================ */
+
+/* ─── Layout ─────────────────────────────────────────────── */
+body {
+    background-color: #f4f6f9;
+    padding-top: 56px; /* navbar height */
+}
+
+.wrapper {
+    min-height: calc(100vh - 56px);
+}
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    min-height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
+    overflow-y: auto;
+    transition: width 0.2s ease;
+}
+
+.sidebar .nav-link {
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.9rem;
+    transition: background 0.15s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.main-content {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+/* ─── Cards ──────────────────────────────────────────────── */
+.stat-card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.stat-card .stat-icon {
+    font-size: 2.5rem;
+    opacity: 0.85;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-card .stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+}
+
+/* ─── Status Badges ──────────────────────────────────────── */
+.badge-mandatory  { background-color: #dc3545 !important; }
+.badge-optional   { background-color: #fd7e14 !important; color: #fff !important; }
+.badge-upcoming   { background-color: #0dcaf0 !important; color: #000 !important; }
+.badge-none       { background-color: #6c757d !important; }
+.badge-pending    { background-color: #ffc107 !important; color: #000 !important; }
+.badge-approved   { background-color: #198754 !important; }
+.badge-rejected   { background-color: #dc3545 !important; }
+
+/* ─── Row color coding for upcoming retirees ─────────────── */
+tr.row-danger  { background-color: #fff5f5 !important; }
+tr.row-warning { background-color: #fffbf0 !important; }
+tr.row-success { background-color: #f0fff4 !important; }
+
+/* ─── Page header ────────────────────────────────────────── */
+.page-header {
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+/* ─── Charts ─────────────────────────────────────────────── */
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+/* ─── Document checklist ─────────────────────────────────── */
+.checklist-item {
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.checklist-item:last-child {
+    border-bottom: none;
+}
+
+.checklist-icon {
+    font-size: 1.2rem;
+    width: 2rem;
+    text-align: center;
+}
+
+/* ─── Probability progress bar ───────────────────────────── */
+.prob-bar {
+    height: 8px;
+    border-radius: 4px;
+}
+
+/* ─── Print styles ───────────────────────────────────────── */
+@media print {
+    .sidebar,
+    .navbar,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+
+    .main-content {
+        padding: 0 !important;
+    }
+
+    body {
+        padding-top: 0 !important;
+        background: #fff !important;
+    }
+
+    .print-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    table {
+        font-size: 0.8rem;
+    }
+}
+
+/* ─── Responsive sidebar collapse ───────────────────────── */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .sidebar.show {
+        width: 260px;
+        min-width: 260px;
+    }
+}
